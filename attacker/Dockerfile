@@ -1,5 +1,5 @@
-FROM python:3.12-alpine
-RUN apk add --no-cache iproute2 curl
-WORKDIR /lab
-COPY requirements.txt traffic.py evaluate.py ./
-RUN pip install --no-cache-dir -r requirements.txt
+FROM ubuntu:24.04
+RUN apt-get update && apt-get install -y iputils-ping iproute2 tcpdump arping 
+COPY ./ping_app.sh /tmp/ping_app.sh
+RUN chmod +x /tmp/ping_app.sh
+CMD ["sleep", "infinity"]
