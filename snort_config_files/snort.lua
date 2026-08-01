@@ -29,6 +29,16 @@ binder =
     }
 }
 
+search_engine =
+{
+    search_method = "ac_bnfa"
+}
+
+detection =
+{
+    hyperscan_literals = true
+}
+
 ips =
 {
     variables = default_variables
@@ -39,3 +49,4 @@ alert_fast =
     file = true,
     packet = false
 }
+
