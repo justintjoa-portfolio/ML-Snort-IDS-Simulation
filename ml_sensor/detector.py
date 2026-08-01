@@ -1,7 +1,7 @@
 from datetime import datetime
 import joblib
 from scapy.all import sniff, Ether, IP, IPv6, TCP, UDP, ICMP, Raw
-from trained_ids import check_attack
+from trained_ids import check_attack, get_application_payload
 
 OUTPUT = "/results/ml_alerts.txt"
 MODEL_PATH = "/sensor/ids_random_forest.joblib"
@@ -16,7 +16,7 @@ def process_packet(pkt):
     #
     malicious = False
     attack_confidence = check_attack(model, pkt)
-    print(f"Attack confidence: {attack_confidence}")
+    # print(f"Attack confidence: {attack_confidence}")
     if attack_confidence is not None and attack_confidence > THRESHHOLD:
         malicious = True
 
@@ -56,13 +56,7 @@ def process_packet(pkt):
     protocol = f"{network_proto}/{transport_proto}"
 
     # Payload
-    if Raw in pkt:
-        try:
-            payload = pkt[Raw].load.decode(errors="replace")
-        except Exception:
-            payload = repr(pkt[Raw].load)
-    else:
-        payload = ""
+    payload = get_application_payload(pkt)
 
     line = (
         "[ALERT 🚨] Intrusion Detected! | "

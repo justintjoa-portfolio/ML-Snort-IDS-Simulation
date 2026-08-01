@@ -1,20 +1,16 @@
+from __future__ import annotations
+
 import math
-import pandas as pd
+from typing import Optional
+
 import joblib
-import numpy as np
+import pandas as pd
 from scapy.all import IP, TCP, UDP, sniff
-from typing import Optional 
 
-# ==========================================
-# 1. Configuration & Model Loading
-# ==========================================
+
 MODEL_PATH = "ids_random_forest.joblib"
+APP_PORT = 8080
 
-print(f"[*] Loading trained Random Forest model from '{MODEL_PATH}'...")
-model = joblib.load(MODEL_PATH)
-print("[+] Model loaded successfully. Ready to inspect live packets.")
-
-# Must match FEATURE_COLUMNS from training EXACTLY
 FEATURE_COLUMNS = [
     "ip_len",
     "ttl",
@@ -30,133 +26,187 @@ FEATURE_COLUMNS = [
     "printable_ratio",
 ]
 
-# ==========================================
-# 2. Real-time Feature Extractor
-# ==========================================
-def compute_entropy(payload_bytes):
-    """Calculates Shannon entropy of raw packet bytes (0.0 to 8.0)."""
-    if not payload_bytes:
-        return 0.0
-    entropy = 0.0
-    length = len(payload_bytes)
-    counts = {}
-    for b in payload_bytes:
-        counts[b] = counts.get(b, 0) + 1
-    for count in counts.values():
-        p = count / length
-        entropy -= p * math.log2(p)
-    return float(entropy)
 
 
-def compute_printable_ratio(payload_bytes):
-    """Calculates the ratio of printable ASCII characters in payload."""
-    if not payload_bytes:
+def compute_entropy(payload: bytes) -> float:
+    if not payload:
         return 0.0
-    printable_count = sum(
-        1 for b in payload_bytes if 32 <= b <= 126 or b in (9, 10, 13)
+
+    counts: dict[int, int] = {}
+
+    for value in payload:
+        counts[value] = counts.get(value, 0) + 1
+
+    length = len(payload)
+
+    return float(
+        -sum(
+            (count / length) * math.log2(count / length)
+            for count in counts.values()
+        )
     )
-    return float(printable_count / len(payload_bytes))
 
 
-def extract_features(pkt):
-    """
-    Extracts the 12 features from a Scapy packet in the exact order
-    and scale expected by the trained joblib model.
-    """
-    # Only process IP traffic
+def compute_printable_ratio(payload: bytes) -> float:
+    if not payload:
+        return 0.0
+
+    printable_count = sum(
+        1
+        for value in payload
+        if 32 <= value <= 126 or value in (9, 10, 13)
+    )
+
+    return float(printable_count / len(payload))
+
+
+def get_application_payload(pkt) -> bytes:
+    """Return only bytes above TCP or UDP, excluding transport headers."""
+
+    if pkt.haslayer(TCP):
+        return bytes(pkt[TCP].payload)
+
+    if pkt.haslayer(UDP):
+        return bytes(pkt[UDP].payload)
+
+    return b""
+
+
+def extract_features(pkt) -> Optional[list[float]]:
     if not pkt.haslayer(IP):
         return None
 
-    # Base IP Layer metrics
     ip_len = float(len(pkt[IP]))
     ttl = float(pkt[IP].ttl)
     proto = float(pkt[IP].proto)
 
-    # Transport Layer Ports & Flags
     dst_port = 0
-    syn, ack, rst = 0, 0, 0
+    syn = 0
+    ack = 0
+    rst = 0
     window = 0.0
 
     if pkt.haslayer(TCP):
-        dst_port = pkt[TCP].dport
-        flags = str(pkt[TCP].flags)
-        syn = 1 if "S" in flags else 0
-        ack = 1 if "A" in flags else 0
-        rst = 1 if "R" in flags else 0
+        dst_port = int(pkt[TCP].dport)
+
+        flags = int(pkt[TCP].flags)
+        syn = int(bool(flags & 0x02))
+        ack = int(bool(flags & 0x10))
+        rst = int(bool(flags & 0x04))
+
         window = float(pkt[TCP].window)
+
     elif pkt.haslayer(UDP):
-        dst_port = pkt[UDP].dport
+        dst_port = int(pkt[UDP].dport)
 
-    is_well_known_port = 1 if dst_port < 1024 else 0
+    is_well_known_port = int(0 < dst_port < 1024)
 
-    # Payload Analysis
-    payload = bytes(pkt[IP].payload)
+    payload = get_application_payload(pkt)
     payload_len = float(len(payload))
-    has_payload = 1 if payload_len > 0 else 0
+    has_payload = int(bool(payload))
 
-    # Payload content characteristics
-    payload_entropy = compute_entropy(payload)
-    printable_ratio = compute_printable_ratio(payload)
-
-    # Return array matching FEATURE_COLUMNS order
     return [
         ip_len,
         ttl,
         proto,
-        is_well_known_port,
-        syn,
-        ack,
-        rst,
+        float(is_well_known_port),
+        float(syn),
+        float(ack),
+        float(rst),
         window,
-        has_payload,
+        float(has_payload),
         payload_len,
-        payload_entropy,
-        printable_ratio,
+        compute_entropy(payload),
+        compute_printable_ratio(payload),
     ]
 
 
-# ==========================================
-# 3. Live Packet Handler & Sniffer
-# ==========================================
+def get_attack_probability(model, feature_vector: pd.DataFrame) -> float:
+    probabilities = model.predict_proba(feature_vector)[0]
+
+    try:
+        attack_index = list(model.classes_).index(1)
+    except ValueError as exc:
+        raise RuntimeError(
+            f"Model has no attack class 1; classes={model.classes_}"
+        ) from exc
+
+    return float(probabilities[attack_index])
+
+
 def check_attack(model, pkt) -> Optional[float]:
-    """Callback triggered on every captured network packet."""
+    payload = get_application_payload(pkt)
+    
     features = extract_features(pkt)
-    print(f"Extracted features: {features}")
 
-    if features is not None:
-        feature_vector = pd.DataFrame(
-            [features],
-            columns=FEATURE_COLUMNS,
-        )
-
-        # Get binary classification (0 = BENIGN, 1 = ATTACK)
-        prediction = model.predict(feature_vector)[0]
-        
-        # Get probability confidence score
-        probabilities = model.predict_proba(feature_vector)[0]
-        attack_confidence = probabilities[1] * 100
-
-        # Log alerts
-        src_ip = pkt[IP].src
-        dst_ip = pkt[IP].dst
-
-        if prediction == 1:
-            return attack_confidence
+    if features is None:
         return None
 
+    feature_vector = pd.DataFrame(
+        [features],
+        columns=FEATURE_COLUMNS,
+    )
 
-# ==========================================
-# 4. Main Execution Loop
-# ==========================================
+    prediction = int(model.predict(feature_vector)[0])
+    attack_probability = get_attack_probability(
+        model,
+        feature_vector,
+    )
+
+    transport = None
+    src_port = 0
+    dst_port = 0
+
+    if pkt.haslayer(TCP):
+        transport = "TCP"
+        src_port = int(pkt[TCP].sport)
+        dst_port = int(pkt[TCP].dport)
+    elif pkt.haslayer(UDP):
+        transport = "UDP"
+        src_port = int(pkt[UDP].sport)
+        dst_port = int(pkt[UDP].dport)
+    else:
+        return
+
+    # Ignore unrelated traffic.
+    if APP_PORT not in (src_port, dst_port):
+        return
+
+
+    # print(
+    #     f"{transport} "
+    #     f"{pkt[IP].src}:{src_port} -> "
+    #     f"{pkt[IP].dst}:{dst_port} "
+    #     f"payload_len={len(payload)} "
+    #     f"prediction={prediction} "
+    #     f"attack_probability={attack_probability:.3f}"
+    # )
+
+    if prediction == 1:
+        preview = payload[:160].decode(
+            "utf-8",
+            errors="replace",
+        )
+
+        print(
+            f"[ALERT] confidence={attack_probability * 100:.2f}% "
+            f"payload={preview!r}"
+        )
+
+        return attack_probability
+
+
 if __name__ == "__main__":
-    print("[*] Starting live packet sniffer... Press Ctrl+C to stop.")
-    
-    # Run sniffer across all interfaces (requires root/Sudo on Linux/macOS)
-    # Filter for IP packets to keep parsing fast
+    print("[*] Starting live packet sniffer...")
+
     try:
-        sniff(filter="ip", prn=check_attack, store=0)
+        sniff(
+            # Capture application traffic in both directions.
+            filter="tcp port 8080",
+            prn=check_attack,
+            store=0,
+        )
     except KeyboardInterrupt:
-        print("\n[*] Stopping packet sniffer. Goodbye!")
+        print("\n[*] Stopping packet sniffer.")
     except PermissionError:
-        print("\n[!] Error: Live sniffing requires administrator/root privileges.")
-        print("    Try running with: sudo python live_ids.py")
+        print("\n[!] Live sniffing requires root privileges.")

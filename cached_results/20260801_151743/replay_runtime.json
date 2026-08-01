@@ -3,9 +3,11 @@
   "files_per_repeat": 100,
   "repeat_count": 1,
   "messages_sent": 100,
-  "runtime_seconds": 10.044280846,
-  "messages_per_second": 9.955914368904137,
-  "target": "172.29.0.10:8080",
+  "messages_failed": 0,
+  "runtime_seconds": 11.129055406,
+  "messages_per_second": 8.98548855692524,
+  "target": "http://172.29.0.10:8080",
+  "transport": "TCP/HTTP",
   "shuffle": false,
   "seed": 210,
   "category_counts": {
@@ -49,5 +51,5 @@
     "memory_corruption_marker": 2,
     "http_method_abuse": 1
   },
-  "safety_note": "Samples are inert strings transported over UDP. No exploit logic is executed by this replay tool."
+  "safety_note": "Samples contain inert attack markers and are transmitted as HTTP requests to the controlled lab application."
 }

@@ -31,22 +31,31 @@ binder =
 
 search_engine =
 {
-    search_method = "ac_bnfa"
+    search_method = 'ac_bnfa'
 }
 
-detection =
-{
-    hyperscan_literals = true
-}
+-- Do not enable hyperscan_literals with ac_bnfa.
+detection = {}
 
 ips =
 {
     variables = default_variables
 }
 
-alert_fast =
+alert_json =
 {
     file = true,
-    packet = false
+    fields = [[
+        timestamp
+        pkt_num
+        proto
+        pkt_len
+        dir
+        src_ap
+        dst_ap
+        rule
+        action
+        msg
+        class
+    ]]
 }
-

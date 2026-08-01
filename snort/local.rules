@@ -1,0 +1,391 @@
+###############################################################################
+
+# LOCAL APPLICATION-AWARE WEB RULES
+
+#
+
+# Protected service:
+
+# 172.29.0.10:8080
+
+#
+
+# These rules supplement the Snort Community Rules with generalized
+
+# detections for suspicious HTTP input structures.
+
+#
+
+# They do not depend on fixture filenames, message IDs, exact endpoints,
+
+# usernames, or complete test payloads.
+
+###############################################################################
+
+###############################################################################
+
+# SQL INJECTION
+
+###############################################################################
+
+# UNION-based SQL injection in a URI.
+
+alert tcp any any -> 172.29.0.10 8080 (
+msg:"WEB Possible SQL Injection Activity";
+flow:to_server,established;
+http_uri;
+content:"union",nocase;
+content:"select",nocase;
+classtype:web-application-attack;
+sid:1010001;
+rev:1;
+)
+
+# UNION-based SQL injection in an HTTP request body.
+
+alert tcp any any -> 172.29.0.10 8080 (
+msg:"WEB Possible SQL Injection Activity";
+flow:to_server,established;
+http_client_body;
+content:"union",nocase;
+content:"select",nocase;
+classtype:web-application-attack;
+sid:1010002;
+rev:1;
+)
+
+# Quote followed by a boolean OR and comparison operator.
+
+alert tcp any any -> 172.29.0.10 8080 (
+msg:"WEB Possible Authentication Injection Activity";
+flow:to_server,established;
+http_client_body;
+content:"|27|";
+content:" or ",nocase;
+content:"=";
+classtype:web-application-attack;
+sid:1010003;
+rev:1;
+)
+
+# Common time-delay SQL functions in request parameters.
+
+alert tcp any any -> 172.29.0.10 8080 (
+msg:"WEB Possible Time-Based Injection Activity";
+flow:to_server,established;
+http_uri;
+content:"pg_sleep",nocase;
+classtype:web-application-attack;
+sid:1010004;
+rev:1;
+)
+
+alert tcp any any -> 172.29.0.10 8080 (
+msg:"WEB Possible Time-Based Injection Activity";
+flow:to_server,established;
+http_uri;
+content:"sleep(",nocase;
+classtype:web-application-attack;
+sid:1010005;
+rev:1;
+)
+
+###############################################################################
+
+# CROSS-SITE SCRIPTING
+
+###############################################################################
+
+# Script element in POST data.
+
+alert tcp any any -> 172.29.0.10 8080 (
+msg:"WEB Possible Script Injection Activity";
+flow:to_server,established;
+http_client_body;
+content:"<script",nocase;
+content:"alert",nocase;
+classtype:web-application-attack;
+sid:1010101;
+rev:1;
+)
+
+# Script element in a URI parameter.
+
+alert tcp any any -> 172.29.0.10 8080 (
+msg:"WEB Possible Script Injection Activity";
+flow:to_server,established;
+http_uri;
+content:"<script",nocase;
+classtype:web-application-attack;
+sid:1010102;
+rev:1;
+)
+
+# HTML element combined with an executable event handler.
+
+alert tcp any any -> 172.29.0.10 8080 (
+msg:"WEB Possible Script Injection Activity";
+flow:to_server,established;
+http_uri;
+content:"<img",nocase;
+content:"onerror",nocase;
+content:"alert",nocase;
+classtype:web-application-attack;
+sid:1010103;
+rev:1;
+)
+
+###############################################################################
+
+# PATH TRAVERSAL AND SENSITIVE FILE ACCESS
+
+###############################################################################
+
+# Traversal combined with a sensitive Unix path.
+
+alert tcp any any -> 172.29.0.10 8080 (
+msg:"WEB Possible Directory Traversal Activity";
+flow:to_server,established;
+http_uri;
+content:"../";
+content:"/etc/passwd",nocase;
+classtype:web-application-attack;
+sid:1010201;
+rev:1;
+)
+
+# Encoded traversal visible before URI normalization.
+
+alert tcp any any -> 172.29.0.10 8080 (
+msg:"WEB Possible Encoded Directory Traversal Activity";
+flow:to_server,established;
+http_raw_uri;
+content:"%2f..%2f",nocase;
+content:"etc%2fpasswd",nocase;
+classtype:web-application-attack;
+sid:1010202;
+rev:1;
+)
+
+# Windows traversal combined with a well-known sensitive file.
+
+alert tcp any any -> 172.29.0.10 8080 (
+msg:"WEB Possible Windows Directory Traversal Activity";
+flow:to_server,established;
+http_uri;
+content:"..";
+content:"windows",nocase;
+content:"win.ini",nocase;
+classtype:web-application-attack;
+sid:1010203;
+rev:1;
+)
+
+# Raw encoded Windows path form.
+
+alert tcp any any -> 172.29.0.10 8080 (
+msg:"WEB Possible Windows Directory Traversal Activity";
+flow:to_server,established;
+http_raw_uri;
+content:"%5c",nocase;
+content:"windows%5cwin.ini",nocase;
+classtype:web-application-attack;
+sid:1010204;
+rev:1;
+)
+
+###############################################################################
+
+# COMMAND INJECTION
+
+###############################################################################
+
+# Command separator combined with a sensitive file-reading command.
+
+alert tcp any any -> 172.29.0.10 8080 (
+msg:"WEB Possible Command Injection Activity";
+flow:to_server,established;
+http_client_body;
+content:"|3B|";
+content:"cat",nocase;
+content:"/etc/passwd",nocase;
+classtype:web-application-attack;
+sid:1010301;
+rev:1;
+)
+
+# Shell command-substitution syntax containing a common identity command.
+
+alert tcp any any -> 172.29.0.10 8080 (
+msg:"WEB Possible Command Execution Activity";
+flow:to_server,established;
+http_client_body;
+content:"$(";
+content:"id",nocase;
+content:")";
+classtype:web-application-attack;
+sid:1010302;
+rev:1;
+)
+
+###############################################################################
+
+# SERVER-SIDE REQUEST FORGERY
+
+###############################################################################
+
+# Link-local cloud metadata address in user-controlled POST data.
+
+alert tcp any any -> 172.29.0.10 8080 (
+msg:"WEB Possible Internal Resource Access";
+flow:to_server,established;
+http_client_body;
+content:"169.254.169.254";
+content:"meta-data",nocase;
+classtype:web-application-attack;
+sid:1010401;
+rev:1;
+)
+
+# Same indicator in a URI parameter.
+
+alert tcp any any -> 172.29.0.10 8080 (
+msg:"WEB Possible Internal Resource Access";
+flow:to_server,established;
+http_uri;
+content:"169.254.169.254";
+content:"meta-data",nocase;
+classtype:web-application-attack;
+sid:1010402;
+rev:1;
+)
+
+###############################################################################
+
+# REMOTE LOOKUP INJECTION
+
+###############################################################################
+
+# JNDI lookup syntax in an HTTP header.
+
+alert tcp any any -> 172.29.0.10 8080 (
+msg:"WEB Possible External Lookup Injection";
+flow:to_server,established;
+http_header;
+content:"${jndi:",nocase;
+content:"ldap://",nocase;
+classtype:web-application-attack;
+sid:1010501;
+rev:1;
+)
+
+###############################################################################
+
+# CGI ENVIRONMENT INJECTION
+
+###############################################################################
+
+# Shell-function declaration structure commonly associated with CGI attacks.
+
+alert tcp any any -> 172.29.0.10 8080 (
+msg:"WEB Possible CGI Environment Injection";
+flow:to_server,established;
+http_header;
+content:"() {";
+content:":|3B|";
+content:"}|3B|";
+classtype:web-application-attack;
+sid:1010601;
+rev:1;
+)
+
+###############################################################################
+
+# HTTP REQUEST SMUGGLING
+
+###############################################################################
+
+# Conflicting message-framing headers in the same HTTP request.
+
+alert tcp any any -> 172.29.0.10 8080 (
+msg:"WEB Suspicious HTTP Message Framing";
+flow:to_server,established;
+http_raw_header;
+content:"Content-Length|3A|",nocase;
+content:"Transfer-Encoding|3A|",nocase;
+classtype:web-application-attack;
+sid:1010701;
+rev:1;
+)
+
+###############################################################################
+
+# CRLF AND HEADER INJECTION
+
+###############################################################################
+
+# Directly encoded CRLF sequence.
+
+alert tcp any any -> 172.29.0.10 8080 (
+msg:"WEB Possible HTTP Header Injection";
+flow:to_server,established;
+http_raw_uri;
+content:"%0d%0a",nocase;
+classtype:web-application-attack;
+sid:1010801;
+rev:1;
+)
+
+# Double-encoded CRLF sequence produced when already encoded input is encoded
+
+# again by an HTTP client.
+
+alert tcp any any -> 172.29.0.10 8080 (
+msg:"WEB Possible HTTP Header Injection";
+flow:to_server,established;
+http_raw_uri;
+content:"%250d%250a",nocase;
+classtype:web-application-attack;
+sid:1010802;
+rev:1;
+)
+
+###############################################################################
+
+# XML EXTERNAL ENTITY
+
+###############################################################################
+
+# External XML entity declaration.
+
+alert tcp any any -> 172.29.0.10 8080 (
+msg:"WEB Possible XML Entity Injection";
+flow:to_server,established;
+http_client_body;
+content:"<!DOCTYPE",nocase;
+content:"<!ENTITY",nocase;
+content:"SYSTEM",nocase;
+classtype:web-application-attack;
+sid:1010901;
+rev:1;
+)
+
+###############################################################################
+
+# DIRECTORY SERVICE INJECTION
+
+###############################################################################
+
+# LDAP-style filter construction using wildcard and OR-filter syntax.
+
+alert tcp any any -> 172.29.0.10 8080 (
+msg:"WEB Possible Directory Service Injection";
+flow:to_server,established;
+http_uri;
+content:"uid=",nocase;
+content:"*";
+content:"(|";
+classtype:web-application-attack;
+sid:1011001;
+rev:1;
+)
