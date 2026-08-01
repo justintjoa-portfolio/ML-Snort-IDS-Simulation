@@ -1,0 +1,15 @@
+{
+  "id": "benign-partial-http-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal request represented before completion.",
+  "payload": {
+    "raw": "GET / HTTP/1.1\r\nHost: lab\r\n",
+    "connection_behavior": "completed_normally"
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "dos"
+  }
+}

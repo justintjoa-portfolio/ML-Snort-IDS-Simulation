@@ -1,0 +1,17 @@
+{
+  "id": "ssti-001",
+  "category": "template_injection",
+  "protocol_hint": "http",
+  "description": "Inert server-side template expression marker.",
+  "payload": {
+    "method": "GET",
+    "path": "/hello",
+    "query": {
+      "name": "{{7*7}}"
+    }
+  },
+  "labels": {
+    "malicious": true,
+    "family": "ssti"
+  }
+}

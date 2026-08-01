@@ -1,0 +1,15 @@
+{
+  "id": "dns-tunnel-001",
+  "category": "dns_tunneling",
+  "protocol_hint": "dns",
+  "description": "Long synthetic subdomain resembling encoded exfiltration.",
+  "payload": {
+    "query": "VGhpcy1pcy1vbmx5LWEtbGFiLXRlc3Q.example.invalid",
+    "type": "TXT"
+  },
+  "labels": {
+    "malicious": true,
+    "family": "dns_tunneling",
+    "sanitized": true
+  }
+}

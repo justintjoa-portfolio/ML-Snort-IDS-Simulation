@@ -1,0 +1,14 @@
+{
+  "id": "benign-chunked-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Consistent chunked HTTP request.",
+  "payload": {
+    "raw": "POST / HTTP/1.1\r\nHost: lab\r\nTransfer-Encoding: chunked\r\n\r\n4\r\ntest\r\n0\r\n\r\n"
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "http_request_smuggling"
+  }
+}

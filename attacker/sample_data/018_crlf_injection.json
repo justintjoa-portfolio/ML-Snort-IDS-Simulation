@@ -1,0 +1,17 @@
+{
+  "id": "crlf-001",
+  "category": "crlf_injection",
+  "protocol_hint": "http",
+  "description": "Encoded CRLF header-injection marker.",
+  "payload": {
+    "method": "GET",
+    "path": "/redirect",
+    "query": {
+      "url": "safe%0d%0aX-Lab-Test:%20true"
+    }
+  },
+  "labels": {
+    "malicious": true,
+    "family": "crlf_injection"
+  }
+}

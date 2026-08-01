@@ -1,0 +1,18 @@
+{
+  "id": "benign-download-windows-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal Windows-style document path.",
+  "payload": {
+    "method": "GET",
+    "path": "/download",
+    "query": {
+      "file": "documents\\report.txt"
+    }
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "path_traversal"
+  }
+}

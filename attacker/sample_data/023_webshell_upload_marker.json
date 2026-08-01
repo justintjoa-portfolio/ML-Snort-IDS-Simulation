@@ -1,0 +1,17 @@
+{
+  "id": "webshell-upload-001",
+  "category": "malicious_upload",
+  "protocol_hint": "http",
+  "description": "Fake webshell upload marker with non-executable placeholder contents.",
+  "payload": {
+    "method": "POST",
+    "path": "/upload",
+    "filename": "status.php",
+    "content": "<?php /* TEST_ONLY */ echo 'lab'; ?>"
+  },
+  "labels": {
+    "malicious": true,
+    "family": "webshell",
+    "sanitized": true
+  }
+}

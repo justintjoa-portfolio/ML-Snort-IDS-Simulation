@@ -1,0 +1,18 @@
+{
+  "id": "benign-search-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal search request with punctuation but no injection.",
+  "payload": {
+    "method": "GET",
+    "path": "/search",
+    "query": {
+      "q": "network security basics"
+    }
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "sql_injection"
+  }
+}

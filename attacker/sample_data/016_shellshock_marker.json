@@ -1,0 +1,18 @@
+{
+  "id": "shellshock-marker-001",
+  "category": "shellshock",
+  "protocol_hint": "http",
+  "description": "Inert Shellshock-style header marker.",
+  "payload": {
+    "method": "GET",
+    "path": "/cgi-bin/status",
+    "headers": {
+      "User-Agent": "() { :; }; echo TEST_ONLY"
+    }
+  },
+  "labels": {
+    "malicious": true,
+    "family": "shellshock",
+    "sanitized": true
+  }
+}

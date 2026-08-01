@@ -1,0 +1,16 @@
+{
+  "id": "benign-udp-burst-001",
+  "category": "benign",
+  "protocol_hint": "udp",
+  "description": "Small UDP telemetry burst.",
+  "payload": {
+    "destination_port": 8080,
+    "synthetic_packet_count": 5,
+    "payload_size": 128
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "dos"
+  }
+}

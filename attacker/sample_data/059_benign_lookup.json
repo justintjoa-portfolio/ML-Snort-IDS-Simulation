@@ -1,0 +1,16 @@
+{
+  "id": "benign-lookup-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal name lookup.",
+  "payload": {
+    "method": "POST",
+    "path": "/lookup",
+    "body": "name=device-17"
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "command_injection"
+  }
+}

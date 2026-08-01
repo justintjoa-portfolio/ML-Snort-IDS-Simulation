@@ -1,0 +1,18 @@
+{
+  "id": "benign-settings-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal settings update.",
+  "payload": {
+    "method": "POST",
+    "path": "/settings",
+    "json": {
+      "theme": "dark"
+    }
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "prototype_pollution"
+  }
+}

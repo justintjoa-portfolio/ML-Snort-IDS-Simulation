@@ -1,0 +1,18 @@
+{
+  "id": "benign-redirect-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal internal redirect.",
+  "payload": {
+    "method": "GET",
+    "path": "/redirect",
+    "query": {
+      "url": "/dashboard"
+    }
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "crlf_injection"
+  }
+}

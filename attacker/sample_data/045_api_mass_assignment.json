@@ -1,0 +1,18 @@
+{
+  "id": "mass-assignment-001",
+  "category": "api_abuse",
+  "protocol_hint": "http",
+  "description": "Synthetic privilege field added to an API update.",
+  "payload": {
+    "method": "PATCH",
+    "path": "/api/users/42",
+    "json": {
+      "display_name": "lab",
+      "is_admin": true
+    }
+  },
+  "labels": {
+    "malicious": true,
+    "family": "mass_assignment"
+  }
+}

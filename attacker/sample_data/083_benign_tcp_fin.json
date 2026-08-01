@@ -1,0 +1,17 @@
+{
+  "id": "benign-tcp-fin-001",
+  "category": "benign",
+  "protocol_hint": "tcp",
+  "description": "Normal connection teardown metadata.",
+  "payload": {
+    "flags": "FA",
+    "destination_ports": [
+      443
+    ]
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "port_scan"
+  }
+}

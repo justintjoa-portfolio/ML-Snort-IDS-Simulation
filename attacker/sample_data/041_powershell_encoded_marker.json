@@ -1,0 +1,14 @@
+{
+  "id": "powershell-encoded-001",
+  "category": "script_abuse",
+  "protocol_hint": "generic",
+  "description": "PowerShell encoded-command marker with harmless placeholder text.",
+  "payload": {
+    "command": "powershell -EncodedCommand VEVTVF9PTkxZ"
+  },
+  "labels": {
+    "malicious": true,
+    "family": "powershell",
+    "sanitized": true
+  }
+}

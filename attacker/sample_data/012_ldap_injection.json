@@ -1,0 +1,17 @@
+{
+  "id": "ldap-injection-001",
+  "category": "ldap_injection",
+  "protocol_hint": "http",
+  "description": "Inert LDAP filter injection marker.",
+  "payload": {
+    "method": "GET",
+    "path": "/directory",
+    "query": {
+      "user": "*)(uid=*))(|(uid=*"
+    }
+  },
+  "labels": {
+    "malicious": true,
+    "family": "ldap_injection"
+  }
+}

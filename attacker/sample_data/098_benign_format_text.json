@@ -1,0 +1,14 @@
+{
+  "id": "benign-format-text-001",
+  "category": "benign",
+  "protocol_hint": "generic",
+  "description": "Ordinary text containing a percentage.",
+  "payload": {
+    "input": "CPU usage is 42% today"
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "memory_corruption_marker"
+  }
+}

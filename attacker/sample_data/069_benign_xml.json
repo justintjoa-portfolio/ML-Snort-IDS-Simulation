@@ -1,0 +1,19 @@
+{
+  "id": "benign-xml-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal XML document.",
+  "payload": {
+    "method": "POST",
+    "path": "/xml",
+    "headers": {
+      "Content-Type": "application/xml"
+    },
+    "body": "<user><name>Alice</name></user>"
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "xxe"
+  }
+}

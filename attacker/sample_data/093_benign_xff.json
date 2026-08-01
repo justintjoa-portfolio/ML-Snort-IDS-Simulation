@@ -1,0 +1,19 @@
+{
+  "id": "benign-xff-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal proxy-provided X-Forwarded-For header.",
+  "payload": {
+    "method": "POST",
+    "path": "/vote",
+    "headers": {
+      "X-Forwarded-For": "192.0.2.15"
+    },
+    "body": "candidate=1"
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "header_spoofing"
+  }
+}

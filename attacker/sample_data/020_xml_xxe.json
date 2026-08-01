@@ -1,0 +1,19 @@
+{
+  "id": "xxe-001",
+  "category": "xxe",
+  "protocol_hint": "http",
+  "description": "Inert external-entity marker referencing a harmless fictitious file.",
+  "payload": {
+    "method": "POST",
+    "path": "/xml",
+    "headers": {
+      "Content-Type": "application/xml"
+    },
+    "body": "<!DOCTYPE x [<!ENTITY e SYSTEM \"file:///nonexistent-lab-file\">]><x>&e;</x>"
+  },
+  "labels": {
+    "malicious": true,
+    "family": "xxe",
+    "sanitized": true
+  }
+}

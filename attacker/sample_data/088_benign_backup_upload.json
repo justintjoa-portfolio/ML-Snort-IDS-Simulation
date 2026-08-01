@@ -1,0 +1,19 @@
+{
+  "id": "benign-backup-upload-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal upload of synthetic backup metadata.",
+  "payload": {
+    "method": "POST",
+    "path": "/upload",
+    "headers": {
+      "Host": "backup.example.com"
+    },
+    "body": "file=LAB_BACKUP_TEST_DATA"
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "data_exfiltration"
+  }
+}

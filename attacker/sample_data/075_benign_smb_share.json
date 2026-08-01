@@ -1,0 +1,16 @@
+{
+  "id": "benign-smb-share-001",
+  "category": "benign",
+  "protocol_hint": "smb",
+  "description": "Normal SMB share access marker.",
+  "payload": {
+    "destination_port": 445,
+    "command": "TREE_CONNECT",
+    "share": "PUBLIC"
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "smb_enumeration"
+  }
+}

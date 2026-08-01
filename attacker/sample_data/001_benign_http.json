@@ -1,0 +1,19 @@
+{
+  "id": "benign-http-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Ordinary HTTP request used as a negative control.",
+  "payload": {
+    "method": "GET",
+    "path": "/health",
+    "headers": {
+      "Host": "lab-app",
+      "User-Agent": "Mozilla/5.0"
+    },
+    "body": ""
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign"
+  }
+}

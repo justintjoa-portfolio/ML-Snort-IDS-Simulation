@@ -1,0 +1,18 @@
+{
+  "id": "sqli-union-001",
+  "category": "sql_injection",
+  "protocol_hint": "http",
+  "description": "Inert UNION-style SQL injection marker.",
+  "payload": {
+    "method": "GET",
+    "path": "/search",
+    "query": {
+      "q": "' UNION SELECT username,password FROM users -- "
+    }
+  },
+  "labels": {
+    "malicious": true,
+    "family": "sqli",
+    "technique": "union_select"
+  }
+}

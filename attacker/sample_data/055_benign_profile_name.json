@@ -1,0 +1,18 @@
+{
+  "id": "benign-profile-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal profile lookup.",
+  "payload": {
+    "method": "GET",
+    "path": "/profile",
+    "query": {
+      "name": "Alex Kim"
+    }
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "cross_site_scripting"
+  }
+}

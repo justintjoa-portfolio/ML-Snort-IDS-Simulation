@@ -1,0 +1,18 @@
+{
+  "id": "benign-next-page-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal internal next-page parameter.",
+  "payload": {
+    "method": "GET",
+    "path": "/redirect",
+    "query": {
+      "next": "/account"
+    }
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "open_redirect"
+  }
+}

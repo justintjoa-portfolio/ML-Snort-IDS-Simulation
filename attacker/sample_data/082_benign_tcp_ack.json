@@ -1,0 +1,17 @@
+{
+  "id": "benign-tcp-ack-001",
+  "category": "benign",
+  "protocol_hint": "tcp",
+  "description": "Normal established-flow metadata.",
+  "payload": {
+    "flags": "A",
+    "destination_ports": [
+      443
+    ]
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "port_scan"
+  }
+}

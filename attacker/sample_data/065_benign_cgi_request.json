@@ -1,0 +1,18 @@
+{
+  "id": "benign-cgi-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal CGI request.",
+  "payload": {
+    "method": "GET",
+    "path": "/cgi-bin/status",
+    "headers": {
+      "User-Agent": "Mozilla/5.0"
+    }
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "shellshock"
+  }
+}

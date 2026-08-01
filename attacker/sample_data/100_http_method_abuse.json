@@ -1,0 +1,18 @@
+{
+  "id": "http-method-abuse-001",
+  "category": "http_method_abuse",
+  "protocol_hint": "http",
+  "description": "Synthetic suspicious HTTP method marker carried only as UDP JSON.",
+  "payload": {
+    "method": "TRACE",
+    "path": "/",
+    "headers": {
+      "Host": "lab-app"
+    }
+  },
+  "labels": {
+    "malicious": true,
+    "family": "http_method_abuse",
+    "sanitized": true
+  }
+}

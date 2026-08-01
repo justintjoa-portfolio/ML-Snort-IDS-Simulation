@@ -1,0 +1,19 @@
+{
+  "id": "benign-nosql-login-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal JSON login request.",
+  "payload": {
+    "method": "POST",
+    "path": "/login",
+    "json": {
+      "username": "alice",
+      "password": "training123"
+    }
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "nosql_injection"
+  }
+}

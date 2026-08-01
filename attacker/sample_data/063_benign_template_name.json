@@ -1,0 +1,18 @@
+{
+  "id": "benign-template-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal template parameter.",
+  "payload": {
+    "method": "GET",
+    "path": "/hello",
+    "query": {
+      "name": "Jordan"
+    }
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "template_injection"
+  }
+}

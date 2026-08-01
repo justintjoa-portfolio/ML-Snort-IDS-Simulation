@@ -1,0 +1,16 @@
+{
+  "id": "xss-script-001",
+  "category": "cross_site_scripting",
+  "protocol_hint": "http",
+  "description": "Inert script-tag XSS marker.",
+  "payload": {
+    "method": "POST",
+    "path": "/comment",
+    "body": "comment=<script>alert('xss')</script>"
+  },
+  "labels": {
+    "malicious": true,
+    "family": "xss",
+    "technique": "script_tag"
+  }
+}

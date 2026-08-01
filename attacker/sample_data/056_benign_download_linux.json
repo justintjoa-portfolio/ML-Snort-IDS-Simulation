@@ -1,0 +1,18 @@
+{
+  "id": "benign-download-linux-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal relative file download.",
+  "payload": {
+    "method": "GET",
+    "path": "/download",
+    "query": {
+      "file": "reports/summary.txt"
+    }
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "path_traversal"
+  }
+}

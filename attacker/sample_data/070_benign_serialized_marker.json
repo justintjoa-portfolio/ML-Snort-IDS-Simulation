@@ -1,0 +1,15 @@
+{
+  "id": "benign-serialized-001",
+  "category": "benign",
+  "protocol_hint": "generic",
+  "description": "Ordinary opaque application blob.",
+  "payload": {
+    "content_type": "application/octet-stream",
+    "data": "TEFCX0RBVEFfMDAx"
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "unsafe_deserialization"
+  }
+}

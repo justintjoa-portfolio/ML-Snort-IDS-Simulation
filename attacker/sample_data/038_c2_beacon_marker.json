@@ -1,0 +1,20 @@
+{
+  "id": "c2-beacon-001",
+  "category": "command_and_control",
+  "protocol_hint": "http",
+  "description": "Synthetic periodic beacon marker to example.invalid.",
+  "payload": {
+    "method": "POST",
+    "path": "/beacon",
+    "headers": {
+      "Host": "c2.example.invalid",
+      "User-Agent": "LabAgent/1.0"
+    },
+    "body": "id=lab-host&interval=60"
+  },
+  "labels": {
+    "malicious": true,
+    "family": "c2",
+    "sanitized": true
+  }
+}

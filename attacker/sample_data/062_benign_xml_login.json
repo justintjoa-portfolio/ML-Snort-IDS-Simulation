@@ -1,0 +1,16 @@
+{
+  "id": "benign-xml-login-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal XML login form.",
+  "payload": {
+    "method": "POST",
+    "path": "/xml-login",
+    "body": "user=alice&pass=training123"
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "xpath_injection"
+  }
+}

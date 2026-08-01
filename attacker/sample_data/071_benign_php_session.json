@@ -1,0 +1,16 @@
+{
+  "id": "benign-php-session-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal form-encoded session metadata.",
+  "payload": {
+    "method": "POST",
+    "path": "/session",
+    "body": "name=lab&theme=dark"
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "unsafe_deserialization"
+  }
+}

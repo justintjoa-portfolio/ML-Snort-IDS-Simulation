@@ -1,0 +1,16 @@
+{
+  "id": "benign-icmp-001",
+  "category": "benign",
+  "protocol_hint": "icmp",
+  "description": "Ordinary ICMP echo metadata.",
+  "payload": {
+    "icmp_type": 8,
+    "sequence": 1,
+    "data": "hello"
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "icmp_tunneling"
+  }
+}

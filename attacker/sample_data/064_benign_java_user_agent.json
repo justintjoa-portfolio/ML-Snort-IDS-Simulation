@@ -1,0 +1,18 @@
+{
+  "id": "benign-java-ua-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal Java client user agent.",
+  "payload": {
+    "method": "GET",
+    "path": "/",
+    "headers": {
+      "User-Agent": "Java-http-client/17"
+    }
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "jndi_injection"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "benign-heartbeat-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal periodic health heartbeat.",
+  "payload": {
+    "method": "POST",
+    "path": "/heartbeat",
+    "headers": {
+      "Host": "monitor.example.com",
+      "User-Agent": "LabAgent/1.0"
+    },
+    "body": "id=lab-host&interval=60"
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "command_and_control"
+  }
+}

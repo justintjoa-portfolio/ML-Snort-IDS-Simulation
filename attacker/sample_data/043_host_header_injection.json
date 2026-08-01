@@ -1,0 +1,19 @@
+{
+  "id": "host-header-001",
+  "category": "host_header_injection",
+  "protocol_hint": "http",
+  "description": "External Host header marker using example.invalid.",
+  "payload": {
+    "method": "GET",
+    "path": "/reset",
+    "headers": {
+      "Host": "evil.example.invalid",
+      "X-Forwarded-Host": "evil.example.invalid"
+    }
+  },
+  "labels": {
+    "malicious": true,
+    "family": "host_header_injection",
+    "sanitized": true
+  }
+}

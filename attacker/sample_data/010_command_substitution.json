@@ -1,0 +1,16 @@
+{
+  "id": "cmd-substitution-001",
+  "category": "command_injection",
+  "protocol_hint": "http",
+  "description": "Inert command-substitution marker.",
+  "payload": {
+    "method": "POST",
+    "path": "/lookup",
+    "body": "name=$(id)"
+  },
+  "labels": {
+    "malicious": true,
+    "family": "command_injection",
+    "technique": "substitution"
+  }
+}

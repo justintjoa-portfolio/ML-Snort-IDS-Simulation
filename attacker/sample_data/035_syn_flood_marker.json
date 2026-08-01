@@ -1,0 +1,18 @@
+{
+  "id": "syn-flood-001",
+  "category": "dos",
+  "protocol_hint": "tcp",
+  "description": "Bounded metadata-only SYN flood pattern.",
+  "payload": {
+    "flags": "S",
+    "destination_port": 80,
+    "synthetic_packet_count": 1000,
+    "duration_ms": 100
+  },
+  "labels": {
+    "malicious": true,
+    "family": "dos",
+    "technique": "syn_flood",
+    "bounded": true
+  }
+}

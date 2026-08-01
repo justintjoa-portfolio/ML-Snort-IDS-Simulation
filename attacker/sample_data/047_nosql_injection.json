@@ -1,0 +1,22 @@
+{
+  "id": "nosql-injection-001",
+  "category": "nosql_injection",
+  "protocol_hint": "http",
+  "description": "Synthetic MongoDB-style operator injection.",
+  "payload": {
+    "method": "POST",
+    "path": "/login",
+    "json": {
+      "username": {
+        "$ne": null
+      },
+      "password": {
+        "$ne": null
+      }
+    }
+  },
+  "labels": {
+    "malicious": true,
+    "family": "nosql_injection"
+  }
+}

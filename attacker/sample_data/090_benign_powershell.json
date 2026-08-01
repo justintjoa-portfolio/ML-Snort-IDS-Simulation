@@ -1,0 +1,14 @@
+{
+  "id": "benign-powershell-001",
+  "category": "benign",
+  "protocol_hint": "generic",
+  "description": "Harmless PowerShell command marker.",
+  "payload": {
+    "command": "powershell Write-Output TEST_ONLY"
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "script_abuse"
+  }
+}

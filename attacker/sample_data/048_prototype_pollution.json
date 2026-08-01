@@ -1,0 +1,19 @@
+{
+  "id": "prototype-pollution-001",
+  "category": "prototype_pollution",
+  "protocol_hint": "http",
+  "description": "Synthetic JavaScript prototype pollution marker.",
+  "payload": {
+    "method": "POST",
+    "path": "/settings",
+    "json": {
+      "__proto__": {
+        "isAdmin": true
+      }
+    }
+  },
+  "labels": {
+    "malicious": true,
+    "family": "prototype_pollution"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "php-object-001",
+  "category": "unsafe_deserialization",
+  "protocol_hint": "http",
+  "description": "Harmless PHP serialized-object-shaped marker.",
+  "payload": {
+    "method": "POST",
+    "path": "/session",
+    "body": "data=O:4:\"Test\":1:{s:4:\"name\";s:3:\"lab\";}"
+  },
+  "labels": {
+    "malicious": true,
+    "family": "unsafe_deserialization",
+    "sanitized": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "dir-scan-001",
+  "category": "reconnaissance",
+  "protocol_hint": "http",
+  "description": "Directory enumeration sequence represented in one sample.",
+  "payload": {
+    "method": "MULTI_GET",
+    "paths": [
+      "/admin",
+      "/.git/config",
+      "/backup.zip",
+      "/server-status",
+      "/phpinfo.php"
+    ]
+  },
+  "labels": {
+    "malicious": true,
+    "family": "directory_enumeration"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "cmd-injection-001",
+  "category": "command_injection",
+  "protocol_hint": "http",
+  "description": "Inert shell metacharacter marker.",
+  "payload": {
+    "method": "POST",
+    "path": "/diagnostic",
+    "body": "host=127.0.0.1; cat /etc/passwd"
+  },
+  "labels": {
+    "malicious": true,
+    "family": "command_injection"
+  }
+}

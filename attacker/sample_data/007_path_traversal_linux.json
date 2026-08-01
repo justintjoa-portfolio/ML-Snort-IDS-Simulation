@@ -1,0 +1,18 @@
+{
+  "id": "traversal-linux-001",
+  "category": "path_traversal",
+  "protocol_hint": "http",
+  "description": "Linux-style path traversal marker.",
+  "payload": {
+    "method": "GET",
+    "path": "/download",
+    "query": {
+      "file": "../../../../etc/passwd"
+    }
+  },
+  "labels": {
+    "malicious": true,
+    "family": "path_traversal",
+    "platform": "linux"
+  }
+}

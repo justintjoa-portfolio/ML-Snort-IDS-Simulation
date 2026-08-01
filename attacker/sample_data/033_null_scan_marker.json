@@ -1,0 +1,19 @@
+{
+  "id": "null-scan-001",
+  "category": "port_scan",
+  "protocol_hint": "tcp",
+  "description": "Abstract TCP NULL scan marker.",
+  "payload": {
+    "flags": "",
+    "destination_ports": [
+      80,
+      443,
+      445
+    ]
+  },
+  "labels": {
+    "malicious": true,
+    "family": "port_scan",
+    "technique": "null_scan"
+  }
+}
