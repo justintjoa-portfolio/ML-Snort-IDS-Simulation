@@ -1,0 +1,16 @@
+{
+  "id": "benign-diagnostic-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal diagnostic request.",
+  "payload": {
+    "method": "POST",
+    "path": "/diagnostic",
+    "body": "host=127.0.0.1"
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "command_injection"
+  }
+}

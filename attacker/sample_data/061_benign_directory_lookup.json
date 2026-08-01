@@ -1,0 +1,18 @@
+{
+  "id": "benign-directory-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal directory user search.",
+  "payload": {
+    "method": "GET",
+    "path": "/directory",
+    "query": {
+      "user": "alice"
+    }
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "ldap_injection"
+  }
+}

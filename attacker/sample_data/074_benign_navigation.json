@@ -1,0 +1,21 @@
+{
+  "id": "benign-navigation-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal navigation across public pages.",
+  "payload": {
+    "method": "MULTI_GET",
+    "paths": [
+      "/",
+      "/about",
+      "/docs",
+      "/contact",
+      "/health"
+    ]
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "reconnaissance"
+  }
+}

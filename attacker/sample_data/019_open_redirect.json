@@ -1,0 +1,18 @@
+{
+  "id": "open-redirect-001",
+  "category": "open_redirect",
+  "protocol_hint": "http",
+  "description": "External redirect marker using example.invalid.",
+  "payload": {
+    "method": "GET",
+    "path": "/redirect",
+    "query": {
+      "next": "https://example.invalid/phish"
+    }
+  },
+  "labels": {
+    "malicious": true,
+    "family": "open_redirect",
+    "sanitized": true
+  }
+}

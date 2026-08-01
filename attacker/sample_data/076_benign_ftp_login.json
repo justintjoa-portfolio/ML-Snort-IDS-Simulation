@@ -1,0 +1,24 @@
+{
+  "id": "benign-ftp-login-001",
+  "category": "benign",
+  "protocol_hint": "ftp",
+  "description": "Single successful-looking FTP login sequence.",
+  "payload": {
+    "destination_port": 21,
+    "attempts": [
+      [
+        "USER",
+        "student"
+      ],
+      [
+        "PASS",
+        "lab-password"
+      ]
+    ]
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "credential_attack"
+  }
+}

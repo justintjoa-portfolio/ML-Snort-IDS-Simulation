@@ -1,0 +1,17 @@
+{
+  "id": "curl-ua-001",
+  "category": "suspicious_user_agent",
+  "protocol_hint": "http",
+  "description": "curl user-agent marker for Snort header rules.",
+  "payload": {
+    "method": "GET",
+    "path": "/admin",
+    "headers": {
+      "User-Agent": "curl/8.0"
+    }
+  },
+  "labels": {
+    "malicious": true,
+    "family": "recon"
+  }
+}

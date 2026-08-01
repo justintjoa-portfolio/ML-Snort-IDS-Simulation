@@ -1,0 +1,16 @@
+{
+  "id": "benign-fetch-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal fetch request to a documentation domain.",
+  "payload": {
+    "method": "POST",
+    "path": "/fetch",
+    "body": "url=https://example.com/docs"
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "ssrf"
+  }
+}

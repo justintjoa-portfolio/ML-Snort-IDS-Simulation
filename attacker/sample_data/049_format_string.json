@@ -1,0 +1,13 @@
+{
+  "id": "format-string-001",
+  "category": "memory_corruption_marker",
+  "protocol_hint": "generic",
+  "description": "Format-string-shaped input marker.",
+  "payload": {
+    "input": "AAAA %x %x %x %n"
+  },
+  "labels": {
+    "malicious": true,
+    "family": "format_string"
+  }
+}

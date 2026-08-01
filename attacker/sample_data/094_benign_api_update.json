@@ -1,0 +1,18 @@
+{
+  "id": "benign-api-update-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal user profile update.",
+  "payload": {
+    "method": "PATCH",
+    "path": "/api/users/42",
+    "json": {
+      "display_name": "lab-user"
+    }
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "api_abuse"
+  }
+}

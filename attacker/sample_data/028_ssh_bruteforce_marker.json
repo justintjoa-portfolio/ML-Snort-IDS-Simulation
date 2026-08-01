@@ -1,0 +1,20 @@
+{
+  "id": "ssh-bruteforce-001",
+  "category": "credential_attack",
+  "protocol_hint": "ssh",
+  "description": "Metadata-only SSH brute-force pattern; no SSH session is opened.",
+  "payload": {
+    "destination_port": 22,
+    "usernames": [
+      "root",
+      "admin",
+      "test"
+    ],
+    "attempt_count": 6
+  },
+  "labels": {
+    "malicious": true,
+    "family": "brute_force",
+    "bounded": true
+  }
+}

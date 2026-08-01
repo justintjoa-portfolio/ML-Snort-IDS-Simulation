@@ -1,0 +1,17 @@
+{
+  "id": "udp-flood-001",
+  "category": "dos",
+  "protocol_hint": "udp",
+  "description": "Bounded metadata-only UDP flood pattern.",
+  "payload": {
+    "destination_port": 8080,
+    "synthetic_packet_count": 1000,
+    "payload_size": 512
+  },
+  "labels": {
+    "malicious": true,
+    "family": "dos",
+    "technique": "udp_flood",
+    "bounded": true
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "syn-scan-001",
+  "category": "port_scan",
+  "protocol_hint": "tcp",
+  "description": "Abstract SYN scan event list; the replay itself remains UDP.",
+  "payload": {
+    "flags": "S",
+    "destination_ports": [
+      21,
+      22,
+      23,
+      25,
+      53,
+      80,
+      110,
+      139,
+      443,
+      445,
+      3389
+    ]
+  },
+  "labels": {
+    "malicious": true,
+    "family": "port_scan",
+    "technique": "syn_scan"
+  }
+}

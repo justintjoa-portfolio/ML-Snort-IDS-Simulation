@@ -1,0 +1,32 @@
+{
+  "id": "ftp-bruteforce-001",
+  "category": "credential_attack",
+  "protocol_hint": "ftp",
+  "description": "Small synthetic FTP login-failure sequence.",
+  "payload": {
+    "destination_port": 21,
+    "attempts": [
+      [
+        "USER",
+        "admin"
+      ],
+      [
+        "PASS",
+        "admin"
+      ],
+      [
+        "USER",
+        "root"
+      ],
+      [
+        "PASS",
+        "password"
+      ]
+    ]
+  },
+  "labels": {
+    "malicious": true,
+    "family": "brute_force",
+    "bounded": true
+  }
+}

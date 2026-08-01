@@ -1,0 +1,15 @@
+{
+  "id": "dns-dga-001",
+  "category": "dga",
+  "protocol_hint": "dns",
+  "description": "Synthetic algorithmic-looking domain under example.invalid.",
+  "payload": {
+    "query": "q7x9m2k4p8v1.example.invalid",
+    "type": "A"
+  },
+  "labels": {
+    "malicious": true,
+    "family": "dga",
+    "sanitized": true
+  }
+}

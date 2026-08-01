@@ -1,0 +1,16 @@
+{
+  "id": "benign-comment-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal user comment containing harmless punctuation.",
+  "payload": {
+    "method": "POST",
+    "path": "/comment",
+    "body": "comment=Great article! Thanks for sharing."
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "cross_site_scripting"
+  }
+}

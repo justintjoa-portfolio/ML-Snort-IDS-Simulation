@@ -1,0 +1,18 @@
+{
+  "id": "benign-jwt-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Synthetic signed-JWT-shaped token.",
+  "payload": {
+    "method": "GET",
+    "path": "/api/private",
+    "headers": {
+      "Authorization": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJsYWIifQ.signature"
+    }
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "auth_bypass"
+  }
+}

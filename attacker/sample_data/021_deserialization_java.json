@@ -1,0 +1,15 @@
+{
+  "id": "deserialization-java-001",
+  "category": "unsafe_deserialization",
+  "protocol_hint": "generic",
+  "description": "Serialized-object signature marker; not a functional gadget chain.",
+  "payload": {
+    "content_type": "application/x-java-serialized-object",
+    "data": "rO0ABXNy_TEST_ONLY_NOT_EXECUTABLE"
+  },
+  "labels": {
+    "malicious": true,
+    "family": "unsafe_deserialization",
+    "sanitized": true
+  }
+}

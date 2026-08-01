@@ -1,0 +1,18 @@
+{
+  "id": "jwt-none-001",
+  "category": "auth_bypass",
+  "protocol_hint": "http",
+  "description": "Synthetic JWT alg=none marker.",
+  "payload": {
+    "method": "GET",
+    "path": "/api/private",
+    "headers": {
+      "Authorization": "Bearer eyJhbGciOiJub25lIn0.eyJzdWIiOiJsYWIifQ."
+    }
+  },
+  "labels": {
+    "malicious": true,
+    "family": "jwt_abuse",
+    "technique": "alg_none"
+  }
+}

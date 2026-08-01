@@ -1,0 +1,15 @@
+{
+  "id": "benign-dns-randomish-001",
+  "category": "benign",
+  "protocol_hint": "dns",
+  "description": "Legitimate-looking CDN-style hostname.",
+  "payload": {
+    "query": "cdn-a7b2.example.com",
+    "type": "A"
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "dga"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "benign-upload-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal text file upload.",
+  "payload": {
+    "method": "POST",
+    "path": "/upload",
+    "filename": "status.txt",
+    "content": "system healthy"
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "malicious_upload"
+  }
+}

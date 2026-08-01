@@ -1,0 +1,16 @@
+{
+  "id": "sqli-boolean-001",
+  "category": "sql_injection",
+  "protocol_hint": "http",
+  "description": "Inert boolean-based SQL injection marker.",
+  "payload": {
+    "method": "POST",
+    "path": "/login",
+    "body": "username=admin' OR '1'='1&password=x"
+  },
+  "labels": {
+    "malicious": true,
+    "family": "sqli",
+    "technique": "boolean_bypass"
+  }
+}

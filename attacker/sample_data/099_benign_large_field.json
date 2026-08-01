@@ -1,0 +1,14 @@
+{
+  "id": "benign-large-field-001",
+  "category": "benign",
+  "protocol_hint": "generic",
+  "description": "Moderately sized legitimate application field.",
+  "payload": {
+    "field": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "memory_corruption_marker"
+  }
+}

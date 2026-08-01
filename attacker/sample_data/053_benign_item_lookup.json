@@ -1,0 +1,18 @@
+{
+  "id": "benign-item-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal numeric item lookup.",
+  "payload": {
+    "method": "GET",
+    "path": "/item",
+    "query": {
+      "id": "42"
+    }
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "sql_injection"
+  }
+}

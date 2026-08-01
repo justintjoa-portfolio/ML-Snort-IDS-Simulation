@@ -1,0 +1,16 @@
+{
+  "id": "benign-login-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal login request.",
+  "payload": {
+    "method": "POST",
+    "path": "/login",
+    "body": "username=student&password=correct-horse"
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "sql_injection"
+  }
+}

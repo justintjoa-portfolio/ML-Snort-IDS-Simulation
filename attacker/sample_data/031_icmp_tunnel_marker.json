@@ -1,0 +1,15 @@
+{
+  "id": "icmp-tunnel-001",
+  "category": "icmp_tunneling",
+  "protocol_hint": "icmp",
+  "description": "Metadata and encoded-looking payload for ICMP tunnel detection.",
+  "payload": {
+    "icmp_type": 8,
+    "sequence": 42,
+    "data": "LABTUNNEL:SGVsbG8tSURT"
+  },
+  "labels": {
+    "malicious": true,
+    "family": "icmp_tunneling"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "benign-dns-txt-001",
+  "category": "benign",
+  "protocol_hint": "dns",
+  "description": "Normal TXT lookup.",
+  "payload": {
+    "query": "_service.example.com",
+    "type": "TXT"
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "dns_tunneling"
+  }
+}

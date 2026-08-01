@@ -1,0 +1,15 @@
+{
+  "id": "xpath-injection-001",
+  "category": "xpath_injection",
+  "protocol_hint": "http",
+  "description": "Inert XPath authentication bypass marker.",
+  "payload": {
+    "method": "POST",
+    "path": "/xml-login",
+    "body": "user=' or '1'='1&pass=' or '1'='1"
+  },
+  "labels": {
+    "malicious": true,
+    "family": "xpath_injection"
+  }
+}

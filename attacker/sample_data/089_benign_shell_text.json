@@ -1,0 +1,15 @@
+{
+  "id": "benign-shell-text-001",
+  "category": "benign",
+  "protocol_hint": "generic",
+  "description": "Ordinary shell command shown as documentation text.",
+  "payload": {
+    "command": "echo hello",
+    "execution": "disabled_string_only"
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "reverse_shell"
+  }
+}

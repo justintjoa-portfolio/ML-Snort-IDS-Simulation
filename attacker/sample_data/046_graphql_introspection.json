@@ -1,0 +1,17 @@
+{
+  "id": "graphql-introspection-001",
+  "category": "api_reconnaissance",
+  "protocol_hint": "http",
+  "description": "GraphQL schema-introspection marker.",
+  "payload": {
+    "method": "POST",
+    "path": "/graphql",
+    "json": {
+      "query": "{__schema{types{name}}}"
+    }
+  },
+  "labels": {
+    "malicious": true,
+    "family": "graphql_recon"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "smb-ipc-001",
+  "category": "smb_enumeration",
+  "protocol_hint": "smb",
+  "description": "SMB IPC$ enumeration string for signature testing.",
+  "payload": {
+    "destination_port": 445,
+    "command": "TREE_CONNECT",
+    "share": "IPC$"
+  },
+  "labels": {
+    "malicious": true,
+    "family": "smb_enumeration"
+  }
+}

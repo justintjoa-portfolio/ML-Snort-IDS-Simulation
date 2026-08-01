@@ -1,0 +1,19 @@
+{
+  "id": "xff-spoof-001",
+  "category": "header_spoofing",
+  "protocol_hint": "http",
+  "description": "Spoofed X-Forwarded-For marker.",
+  "payload": {
+    "method": "POST",
+    "path": "/vote",
+    "headers": {
+      "X-Forwarded-For": "203.0.113.77"
+    },
+    "body": "candidate=1"
+  },
+  "labels": {
+    "malicious": true,
+    "family": "ip_spoofing",
+    "sanitized": true
+  }
+}

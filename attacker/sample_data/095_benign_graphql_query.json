@@ -1,0 +1,18 @@
+{
+  "id": "benign-graphql-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal GraphQL application query.",
+  "payload": {
+    "method": "POST",
+    "path": "/graphql",
+    "json": {
+      "query": "{viewer{name}}"
+    }
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "api_reconnaissance"
+  }
+}

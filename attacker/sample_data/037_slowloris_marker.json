@@ -1,0 +1,15 @@
+{
+  "id": "slowloris-001",
+  "category": "dos",
+  "protocol_hint": "http",
+  "description": "Slow HTTP header pattern represented as text only.",
+  "payload": {
+    "raw": "GET / HTTP/1.1\r\nHost: lab\r\nX-a: 1\r\nX-b: 2\r\n",
+    "connection_behavior": "headers_never_completed"
+  },
+  "labels": {
+    "malicious": true,
+    "family": "dos",
+    "technique": "slowloris"
+  }
+}

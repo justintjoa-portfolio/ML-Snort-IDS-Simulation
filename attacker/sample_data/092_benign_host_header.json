@@ -1,0 +1,19 @@
+{
+  "id": "benign-host-header-001",
+  "category": "benign",
+  "protocol_hint": "http",
+  "description": "Normal internal Host header.",
+  "payload": {
+    "method": "GET",
+    "path": "/reset",
+    "headers": {
+      "Host": "lab-app",
+      "X-Forwarded-Host": "lab-app"
+    }
+  },
+  "labels": {
+    "malicious": false,
+    "family": "benign",
+    "paired_with": "host_header_injection"
+  }
+}
