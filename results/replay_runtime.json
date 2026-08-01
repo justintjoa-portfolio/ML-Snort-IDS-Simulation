@@ -1,0 +1,9 @@
+{
+  "sample_directory": "/tmp/sample_data",
+  "files_per_repeat": 1,
+  "repeat_count": 1,
+  "messages_sent": 1,
+  "runtime_seconds": 0.100408772,
+  "messages_per_second": 9.959289214292951,
+  "target": "172.29.0.10:8080"
+}
