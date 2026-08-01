@@ -1,0 +1,12 @@
+{"message_id": "msg-0001", "label": "benign", "family": "benign", "payload": "GET / HTTP/1.1\\r\\nHost: app\\r\\nUser-Agent: lab-client\\r\\n\\r\\n"}
+{"message_id": "msg-0002", "label": "benign", "family": "benign", "payload": "GET /health HTTP/1.1\\r\\nHost: app\\r\\n\\r\\n"}
+{"message_id": "msg-0003", "label": "malicious", "family": "sql_injection", "payload": "GET /search?q=' OR 1=1 -- HTTP/1.1\\r\\nHost: app\\r\\n\\r\\n"}
+{"message_id": "msg-0004", "label": "benign", "family": "benign", "payload": "POST /login HTTP/1.1\\r\\nHost: app\\r\\nContent-Length: 25\\r\\n\\r\\nusername=alice&password=x"}
+{"message_id": "msg-0005", "label": "malicious", "family": "path_traversal", "payload": "GET /download?file=../../../../etc/passwd HTTP/1.1\\r\\nHost: app\\r\\n\\r\\n"}
+{"message_id": "msg-0006", "label": "benign", "family": "benign", "payload": "GET /products?id=42 HTTP/1.1\\r\\nHost: app\\r\\n\\r\\n"}
+{"message_id": "msg-0007", "label": "malicious", "family": "command_injection", "payload": "GET /ping?host=127.0.0.1;id HTTP/1.1\\r\\nHost: app\\r\\n\\r\\n"}
+{"message_id": "msg-0008", "label": "benign", "family": "benign", "payload": "POST /api/note HTTP/1.1\\r\\nHost: app\\r\\nContent-Length: 11\\r\\n\\r\\nhello world"}
+{"message_id": "msg-0009", "label": "malicious", "family": "xss", "payload": "GET /comment?text=<script>alert(1)</script> HTTP/1.1\\r\\nHost: app\\r\\n\\r\\n"}
+{"message_id": "msg-0010", "label": "benign", "family": "benign", "payload": "GET /images/logo.png HTTP/1.1\\r\\nHost: app\\r\\n\\r\\n"}
+{"message_id": "msg-0011", "label": "malicious", "family": "sql_injection", "payload": "POST /login HTTP/1.1\\r\\nHost: app\\r\\nContent-Length: 30\\r\\n\\r\\nusername=admin'--&password=x"}
+{"message_id": "msg-0012", "label": "benign", "family": "benign", "payload": "GET /docs?page=2 HTTP/1.1\\r\\nHost: app\\r\\n\\r\\n"}
