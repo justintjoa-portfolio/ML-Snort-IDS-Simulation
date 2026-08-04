@@ -1,0 +1,18 @@
+attacker/sample_data/
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+ml_sensor/training_data/
+
+results/
+cached_results/
+
+*.pcap
+*.pcapng
+*.log
+
+# Optional, depending on whether you want these versioned
+# *.zip
+# *.joblib

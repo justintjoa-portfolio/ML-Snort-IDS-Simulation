@@ -23,6 +23,10 @@ services:
         ipv4_address: 172.29.0.10
     cap_add:
       - NET_ADMIN
+    command:
+      - /bin/sh
+      - -c
+      - ip route add 172.28.0.0/24 via 172.29.0.2 && exec python3 /app/server.py
 
   attacker:
     build: ./attacker
@@ -42,7 +46,8 @@ services:
       - ./results:/results
 
   snort:
-    image: ciscotalos/snort3:latest
+    build:
+      context: ./snort
     container_name: ids-snort
     profiles:
       - snort
@@ -54,8 +59,6 @@ services:
       - NET_ADMIN
       - NET_RAW
     volumes:
-      - ./snort_config_files/snort.lua:/usr/local/etc/snort/snort.lua:ro
-      - ./snort_config_files/local.rules:/usr/local/etc/snort/rules/local.rules:ro
       - ./results:/results
     entrypoint:
       - /home/snorty/snort3/bin/snort
@@ -63,11 +66,15 @@ services:
       - -c
       - /usr/local/etc/snort/snort.lua
       - -R
+      - /usr/local/etc/snort/rules/snort3-community.rules
+      - -R
       - /usr/local/etc/snort/rules/local.rules
       - -i
       - eth0
+      - -k
+      - none
       - -A
-      - alert_fast
+      - alert_json
       - -l
       - /results
 

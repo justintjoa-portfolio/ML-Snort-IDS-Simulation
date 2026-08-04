@@ -35,7 +35,7 @@ FEATURE_COLUMNS = [
 # 2. Load & Merge CIC-IDS2017 CSVs
 # ==========================================
 print("[*] Finding CSV files in archive/...")
-csv_files = glob.glob("archive/**/*.csv", recursive=True)
+csv_files = glob.glob("./training_data/**/*.csv", recursive=True)
 
 if not csv_files:
     raise FileNotFoundError(
